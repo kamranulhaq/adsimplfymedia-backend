@@ -1,0 +1,465 @@
+{
+  "site": {
+    "tagline": "Simplify Marketing. Amplify Growth.",
+    "description": "AdSimplify Media is a digital marketing agency for performance marketing, ad creative, personal branding, social media, website development, UGC video, SEO and WhatsApp marketing.",
+    "footerBlurb": "Strategic advertising, creative storytelling, branding and modern digital experiences that make growth simpler.",
+    "email": "[YOUR EMAIL]",
+    "whatsappNumber": "",
+    "whatsappDisplay": "[YOUR NUMBER]",
+    "instagramHandle": "[YOUR HANDLE]",
+    "instagramUrl": "",
+    "linkedinName": "[YOUR PAGE]",
+    "linkedinUrl": "",
+    "responseTime": "[YOUR RESPONSE TIME]",
+    "budgets": [
+      "Not sure yet",
+      "[YOUR BUDGET RANGE 1]",
+      "[YOUR BUDGET RANGE 2]",
+      "[YOUR BUDGET RANGE 3]"
+    ]
+  },
+  "services": [
+    {
+      "slug": "performance-marketing",
+      "number": "01",
+      "name": "Performance Marketing",
+      "shortName": "Performance Marketing",
+      "cardName": "Performance Marketing",
+      "cardBlurb": "Paid campaigns that reach the right people and turn spend into leads and sales.",
+      "seoTitle": "Performance Marketing Agency: Paid Ads That Pay Back",
+      "serviceType": "paid advertising",
+      "headline": {
+        "lead": "Ads that find the right people,",
+        "highlight": "not just more people."
+      },
+      "summary": "We plan, design, launch and tune paid campaigns so your budget reaches the audience most likely to enquire and buy, and we keep improving them once they're live.",
+      "faqs": [
+        {
+          "q": "Which platforms do you run ads on?",
+          "a": "[LIST YOUR PLATFORMS — e.g. Meta, Google, YouTube, LinkedIn]. We recommend the mix based on where your audience spends time."
+        },
+        {
+          "q": "How much budget do I need to start?",
+          "a": "It depends on your industry and goal. [YOUR MINIMUM AD SPEND / FEE STRUCTURE]."
+        },
+        {
+          "q": "How soon will I see results?",
+          "a": "Campaigns need a testing period before the data is reliable. [YOUR TYPICAL TIMELINE]. We never promise a fixed number of leads or sales."
+        },
+        {
+          "q": "Do you design the ad creatives too?",
+          "a": "Yes. Ad design is part of this service, and our creative strategy and UGC video teams can add concepts and creator-led content."
+        },
+        {
+          "q": "How will I know what's happening?",
+          "a": "You get a regular report covering spend, results and what we're changing next. [YOUR REPORTING FREQUENCY]."
+        }
+      ]
+    },
+    {
+      "slug": "ad-creation-creative-strategy",
+      "number": "02",
+      "name": "Ad Creation & Creative Strategy",
+      "shortName": "Ad Creation & Strategy",
+      "cardName": "{\"Ad Creation & Creative Strategy\"}",
+      "cardBlurb": "Positioning, messaging and ad concepts built on audience and competitor research.",
+      "seoTitle": "Ad Creation & Creative Strategy: Research-Led Ad Concepts",
+      "serviceType": "advertising creative",
+      "headline": {
+        "lead": "Ideas people remember,",
+        "highlight": "built on research."
+      },
+      "summary": "We work out what your brand should say, who it should say it to and how it's different, then turn that into ad concepts and creatives made to be noticed.",
+      "faqs": [
+        {
+          "q": "Do you only do strategy, or the creatives too?",
+          "a": "Both. You can take strategy alone, or have us produce the final statics, scripts and videos."
+        },
+        {
+          "q": "How do you present concepts?",
+          "a": "As concept presentations: the idea, the message, sample visuals and how it adapts across formats."
+        },
+        {
+          "q": "Can you work with our existing brand guidelines?",
+          "a": "Yes. We build on what you have and only suggest changes where the research points to a gap."
+        },
+        {
+          "q": "How many concepts will we see?",
+          "a": "[YOUR NUMBER OF CONCEPTS PER ROUND AND REVISION POLICY]."
+        }
+      ]
+    },
+    {
+      "slug": "personal-branding",
+      "number": "03",
+      "name": "Personal Branding",
+      "shortName": "Personal Branding",
+      "cardName": "Personal Branding",
+      "cardBlurb": "Posts, video and copy that give founders and creators a consistent, recognisable voice.",
+      "seoTitle": "Personal Branding Agency for Founders & Creators",
+      "serviceType": "personal branding",
+      "headline": {
+        "lead": "Be the name people think of",
+        "highlight": "in your field."
+      },
+      "summary": "We help founders, professionals, entrepreneurs and creators build a strong digital presence with consistent design, video and writing that sounds like them.",
+      "faqs": [
+        {
+          "q": "Will the content really sound like me?",
+          "a": "Yes. We start with a voice session and you approve everything before it's published."
+        },
+        {
+          "q": "Which platforms do you cover?",
+          "a": "[YOUR PLATFORMS — e.g. LinkedIn, Instagram, YouTube]."
+        },
+        {
+          "q": "How much of my time does it need?",
+          "a": "[YOUR TIME COMMITMENT — e.g. one recording session and one review per month]."
+        },
+        {
+          "q": "Do I need to be on camera?",
+          "a": "Video helps, but it's your choice. We can build a strong presence with design and writing alone."
+        }
+      ]
+    },
+    {
+      "slug": "social-media-management",
+      "number": "04",
+      "name": "Social Media Management",
+      "shortName": "Social Media Management",
+      "cardName": "Social Media Management",
+      "cardBlurb": "Planning, scheduling, replies and community care, handled every day.",
+      "seoTitle": "Social Media Management: Posting, Replies & Community",
+      "serviceType": "social media management",
+      "headline": {
+        "lead": "Your social media,",
+        "highlight": "handled every day."
+      },
+      "summary": "We run your accounts end to end: planning and scheduling posts, replying to messages and keeping your community engaged.",
+      "faqs": [
+        {
+          "q": "Which platforms do you manage?",
+          "a": "[YOUR PLATFORMS]."
+        },
+        {
+          "q": "Do you create the content as well?",
+          "a": "Yes. Design and captions are included, and we can add video through our UGC and personal branding services."
+        },
+        {
+          "q": "Who approves the posts?",
+          "a": "You do. The calendar is shared for approval before the month begins."
+        },
+        {
+          "q": "How quickly do you reply to messages?",
+          "a": "[YOUR RESPONSE HOURS AND TURNAROUND]."
+        }
+      ]
+    },
+    {
+      "slug": "website-development",
+      "number": "05",
+      "name": "Website Development",
+      "shortName": "Website Development",
+      "cardName": "Website Development",
+      "cardBlurb": "Fast, responsive, SEO-ready sites on Shopify, Framer, WordPress and Wix.",
+      "seoTitle": "Website Development: Shopify, Framer, WordPress & Wix",
+      "serviceType": "web development",
+      "headline": {
+        "lead": "Websites that load fast",
+        "highlight": "and sell harder."
+      },
+      "summary": "We design and build modern, responsive, conversion-focused websites on Shopify, Framer, WordPress and Wix, ready for search engines from day one.",
+      "faqs": [
+        {
+          "q": "Which platform is right for me?",
+          "a": "It depends on what you sell and how you'll update it. Shopify suits stores, Framer suits marketing sites, WordPress suits content-heavy sites and Wix suits simple small-business sites. We'll recommend one after the brief."
+        },
+        {
+          "q": "How long does a website take?",
+          "a": "[YOUR TYPICAL TIMELINE]."
+        },
+        {
+          "q": "Can you redesign my existing site?",
+          "a": "Yes. We can redesign on your current platform or move you to a better fit."
+        },
+        {
+          "q": "Will I be able to edit it myself?",
+          "a": "Yes. Every site comes with a handover so you can change text, images and products."
+        }
+      ]
+    },
+    {
+      "slug": "ugc-video-production",
+      "number": "06",
+      "name": "UGC Video Production",
+      "shortName": "UGC Video Production",
+      "cardName": "UGC Video Production",
+      "cardBlurb": "Creator sourcing, hooks, scripts and edits that feel native to the feed.",
+      "seoTitle": "UGC Video Production: Creator-Led Ads & Content",
+      "serviceType": "UGC video production",
+      "headline": {
+        "lead": "Real people. Real voices.",
+        "highlight": "Real trust."
+      },
+      "summary": "We source creators, write the hooks and scripts, and edit creator-led videos that feel native to the feed and give your brand a human face.",
+      "faqs": [
+        {
+          "q": "Where do the creators come from?",
+          "a": "[YOUR CREATOR NETWORK / SOURCING METHOD]."
+        },
+        {
+          "q": "Do we approve creators and scripts?",
+          "a": "Yes. You sign off the creator shortlist and the scripts before filming."
+        },
+        {
+          "q": "Who owns the videos?",
+          "a": "[YOUR USAGE RIGHTS AND LICENSING TERMS]."
+        },
+        {
+          "q": "Can the videos be used as paid ads?",
+          "a": "Yes. We edit versions for ads, and our performance team can run them."
+        }
+      ]
+    },
+    {
+      "slug": "seo",
+      "number": "07",
+      "name": "Search Engine Optimization",
+      "shortName": "SEO",
+      "cardName": "Search Engine Optimization",
+      "cardBlurb": "Technical fixes, content and structure that help the right searches find you.",
+      "seoTitle": "SEO Services: Technical, Content & Search Visibility",
+      "serviceType": "search engine optimization",
+      "headline": {
+        "lead": "Be found by people",
+        "highlight": "already searching for you."
+      },
+      "summary": "We improve your website's technical health, content and structure so the right searches lead to your pages.",
+      "faqs": [
+        {
+          "q": "How long does SEO take?",
+          "a": "SEO is gradual and depends on your site and competition. [YOUR TYPICAL TIMELINE]. We never guarantee a specific ranking."
+        },
+        {
+          "q": "Do you write the content?",
+          "a": "Yes. Research, writing and optimisation are included."
+        },
+        {
+          "q": "Is my website platform a problem?",
+          "a": "Rarely. We work with Shopify, WordPress, Wix, Framer and custom sites."
+        },
+        {
+          "q": "What will I see in reports?",
+          "a": "[YOUR REPORTING FREQUENCY AND METRICS]."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-marketing",
+      "number": "08",
+      "name": "WhatsApp Marketing & API",
+      "shortName": "WhatsApp Marketing & API",
+      "cardName": "{\"WhatsApp Marketing & API\"}",
+      "cardBlurb": "Automated, structured conversations that follow up on every lead.",
+      "seoTitle": "WhatsApp Marketing & WhatsApp Business API Setup",
+      "serviceType": "WhatsApp marketing",
+      "headline": {
+        "lead": "Every lead answered,",
+        "highlight": "on the app they already use."
+      },
+      "summary": "We set up WhatsApp API solutions and structured, automated conversations so customers get quick replies and no enquiry is forgotten.",
+      "faqs": [
+        {
+          "q": "What is the WhatsApp Business API?",
+          "a": "It's WhatsApp's official way for businesses to send automated and structured messages at scale, with more than one team member replying."
+        },
+        {
+          "q": "Do customers have to opt in?",
+          "a": "Yes. WhatsApp requires customer consent for business messages, and we set flows up to follow its policies."
+        },
+        {
+          "q": "Can it connect to my website and ads?",
+          "a": "Yes. Enquiries from forms, ads and your site can start a WhatsApp conversation automatically."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "[YOUR SETUP FEE AND PRICING]. WhatsApp also charges its own messaging fees."
+        }
+      ]
+    }
+  ],
+  "process": [
+    {
+      "n": "01",
+      "title": "Discover",
+      "text": "Understand the business, audience, competitors, and goals."
+    },
+    {
+      "n": "02",
+      "title": "Strategize",
+      "text": "Build a customized marketing and growth strategy."
+    },
+    {
+      "n": "03",
+      "title": "Create",
+      "text": "Develop campaigns, creatives, content, and digital experiences."
+    },
+    {
+      "n": "04",
+      "title": "Launch",
+      "text": "Execute campaigns and launch digital solutions."
+    },
+    {
+      "n": "05",
+      "title": "Optimize",
+      "text": "Analyze performance, test ideas, and improve results."
+    },
+    {
+      "n": "06",
+      "title": "Scale",
+      "text": "Identify opportunities and scale successful strategies."
+    }
+  ],
+  "work": {
+    "categories": [
+      "Advertising Creatives",
+      "Social Media Designs",
+      "Personal Branding",
+      "Website Projects",
+      "UGC Videos",
+      "Brand Identity"
+    ],
+    "items": [
+      {
+        "id": "w1",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Advertising Creatives",
+        "kind": "CAMPAIGN KEY VISUAL",
+        "line": "Big idea. Small words.",
+        "bg": "#F2E94E",
+        "fg": "#0C2B22",
+        "h": 520
+      },
+      {
+        "id": "w2",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Social Media Designs",
+        "kind": "CAROUSEL SERIES",
+        "line": "Swipe. Save. Share.",
+        "bg": "#0C2B22",
+        "fg": "#F7F5EA",
+        "h": 400
+      },
+      {
+        "id": "w3",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Personal Branding",
+        "kind": "FOUNDER CONTENT",
+        "line": "[FOUNDER NAME]",
+        "bg": "#7EE0B0",
+        "fg": "#0C2B22",
+        "h": 460
+      },
+      {
+        "id": "w4",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Website Projects",
+        "kind": "ONLINE STORE",
+        "line": "Shop the new drop.",
+        "bg": "#E9E5D2",
+        "fg": "#0C2B22",
+        "h": 400
+      },
+      {
+        "id": "w5",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "UGC Videos",
+        "kind": "CREATOR VIDEO",
+        "line": "I tried it for a week.",
+        "bg": "#071A14",
+        "fg": "#F2E94E",
+        "h": 520
+      },
+      {
+        "id": "w6",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Brand Identity",
+        "kind": "LOGO + SYSTEM",
+        "line": "One mark. Every size.",
+        "bg": "#14694B",
+        "fg": "#FFFFFF",
+        "h": 460
+      },
+      {
+        "id": "w7",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Advertising Creatives",
+        "kind": "PERFORMANCE AD SET",
+        "line": "Less noise. More buyers.",
+        "bg": "#0C2B22",
+        "fg": "#7EE0B0",
+        "h": 440
+      },
+      {
+        "id": "w8",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Social Media Designs",
+        "kind": "MONTHLY GRID",
+        "line": "A feed that looks planned.",
+        "bg": "#F2E94E",
+        "fg": "#0C2B22",
+        "h": 480
+      },
+      {
+        "id": "w9",
+        "title": "",
+        "image": "",
+        "imageAlt": "",
+        "cat": "Website Projects",
+        "kind": "LANDING PAGE",
+        "line": "One page. One action.",
+        "bg": "#7EE0B0",
+        "fg": "#0C2B22",
+        "h": 420
+      }
+    ]
+  },
+  "seo": {
+    "home": {
+      "title": "AdSimplify Media: Digital Marketing Agency | Simplify Marketing. Amplify Growth.",
+      "description": "We combine strategic marketing, creative storytelling, and powerful digital experiences to help brands stand out, connect with audiences, and grow faster."
+    },
+    "about": {
+      "title": "About Us: We Make Digital Growth Simpler",
+      "description": "AdSimplify Media helps businesses simplify their digital growth through strategic advertising, creative storytelling, powerful branding, and modern digital experiences."
+    },
+    "work": {
+      "title": "Our Work: Advertising, Social, Branding & Web Concepts",
+      "description": "Concept work from AdSimplify Media across advertising creatives, social media designs, personal branding, websites, UGC videos and brand identity."
+    },
+    "contact": {
+      "title": "Contact Us: Start a Project",
+      "description": "Tell AdSimplify Media about your business and what you want to achieve. Chat on WhatsApp or send an enquiry and we'll come back with a clear next step."
+    }
+  },
+  "legal": {
+    "privacy": "[YOUR PRIVACY POLICY — what you collect through the contact form, why, how long you keep it, who you share it with, and how people can ask for it to be deleted.]",
+    "terms": "[YOUR TERMS AND CONDITIONS]"
+  }
+}
