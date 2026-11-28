@@ -1,5 +1,4 @@
 import nodemailer from "nodemailer";
-import { addLead } from "./db.js";
 
 const { SMTP_HOST, SMTP_PORT = "587", SMTP_USER, SMTP_PASS, LEADS_TO, LEADS_FROM } = process.env;
 
@@ -27,9 +26,8 @@ const rows = (lead) =>
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
 
-/** Saves the lead (visible in the admin panel); also emails it when SMTP is configured. */
-export async function deliverLead(lead) {
-  addLead(lead);
+/** Emails the lead when SMTP is configured (the caller saves it to the database first). */
+export async function emailLead(lead) {
   if (!emailEnabled) return;
   await transport.sendMail({
     from: LEADS_FROM || SMTP_USER,
