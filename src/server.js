@@ -1,12 +1,13 @@
+import { pipeline } from "node:stream/promises";
 import express from "express";
 import cors from "cors";
 import { rateLimit } from "express-rate-limit";
 import { cleanLead, validateLead } from "./validate.js";
-import { deliverLead, emailEnabled } from "./deliver.js";
-import { getAllContent, getContent, setContent, listLeads, deleteLead } from "./db.js";
+import { emailLead, emailEnabled } from "./deliver.js";
+import { connectDb, getAllContent, getContent, setContent, addLead, listLeads, deleteLead } from "./db.js";
 import { schemas, CONTENT_KEYS, crossCheck } from "./schema.js";
 import { authConfigured, checkCredentials, setSessionCookie, clearSessionCookie, currentAdmin, requireAdmin, requireAdminOrigin } from "./auth.js";
-import { upload, saveUpload, listUploads, deleteUpload, UPLOAD_DIR } from "./uploads.js";
+import { upload, saveUpload, listUploads, deleteUpload, findUpload } from "./uploads.js";
 
 const PORT = Number(process.env.PORT || 4000);
 const list = (v, fallback) => (v || fallback).split(",").map((s) => s.trim()).filter(Boolean);
@@ -28,12 +29,21 @@ app.get("/health", (_req, res) => res.json({ ok: true }));
 // ---------- Public ----------
 
 // Uploaded images (public, cacheable; names are unique so they never change).
-app.use("/uploads", express.static(UPLOAD_DIR, { immutable: true, maxAge: "365d", index: false, dotfiles: "deny" }));
+app.get("/uploads/:name", async (req, res) => {
+  const file = await findUpload(req.params.name);
+  if (!file) return res.status(404).json({ ok: false, error: "not_found" });
+  res.set({ "Content-Type": file.contentType, "Content-Length": String(file.size), "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" });
+  try {
+    await pipeline(file.stream(), res);
+  } catch {
+    res.destroy(); // headers are already sent; just drop the connection
+  }
+});
 
 // Site content, read by the website at build/revalidate time.
-app.get("/api/content", cors(), (_req, res) => {
+app.get("/api/content", cors(), async (_req, res) => {
   res.set("Cache-Control", "no-store");
-  res.json(getAllContent());
+  res.json(await getAllContent());
 });
 
 const contactLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-7", legacyHeaders: false });
@@ -45,13 +55,14 @@ app.post("/api/contact", cors({ origin: SITE_ORIGINS, methods: ["POST"] }), cont
   const lead = cleanLead(req.body);
   const errors = validateLead(lead);
   if (Object.keys(errors).length) return res.status(422).json({ ok: false, errors });
+  // Save first: if the database is down the visitor gets an error, not a false "sent".
+  await addLead(lead);
   try {
-    await deliverLead(lead);
-    res.status(201).json({ ok: true });
+    await emailLead(lead);
   } catch (err) {
     console.error("Lead email failed (lead is saved in the admin panel):", err);
-    res.status(201).json({ ok: true });
   }
+  res.status(201).json({ ok: true });
 });
 
 // ---------- Admin ----------
@@ -81,7 +92,7 @@ admin.get("/me", (req, res) => {
 
 admin.use(requireAdmin);
 
-admin.get("/content", (_req, res) => res.json(getAllContent()));
+admin.get("/content", async (_req, res) => res.json(await getAllContent()));
 
 admin.put("/content/:key", async (req, res) => {
   const { key } = req.params;
@@ -91,30 +102,30 @@ admin.put("/content/:key", async (req, res) => {
     const issue = parsed.error.issues[0];
     return res.status(422).json({ ok: false, error: `${issue.path.map((p) => (typeof p === "number" ? `#${p + 1}` : p)).join(" › ") || key}: ${friendly(issue)}`, issues: parsed.error.issues });
   }
-  const problem = crossCheck(key, parsed.data, getContent(key)?.data);
+  const problem = crossCheck(key, parsed.data, (await getContent(key))?.data);
   if (problem) return res.status(422).json({ ok: false, error: problem });
-  const updatedAt = setContent(key, parsed.data);
+  const updatedAt = await setContent(key, parsed.data);
   const live = await revalidateSite();
   res.json({ ok: true, updatedAt, live });
 });
 
-admin.get("/uploads", (_req, res) => res.json({ files: listUploads() }));
+admin.get("/uploads", async (_req, res) => res.json({ files: await listUploads() }));
 
-admin.post("/uploads", upload.single("file"), (req, res) => {
-  const saved = saveUpload(req.file);
+admin.post("/uploads", upload.single("file"), async (req, res) => {
+  const saved = await saveUpload(req.file);
   if (saved.error) return res.status(422).json({ ok: false, error: saved.error });
   res.status(201).json({ ok: true, file: saved });
 });
 
-admin.delete("/uploads/:name", (req, res) => {
-  const ok = deleteUpload(req.params.name);
+admin.delete("/uploads/:name", async (req, res) => {
+  const ok = await deleteUpload(req.params.name);
   res.status(ok ? 200 : 404).json({ ok });
 });
 
-admin.get("/leads", (_req, res) => res.json({ leads: listLeads() }));
+admin.get("/leads", async (_req, res) => res.json({ leads: await listLeads() }));
 
-admin.delete("/leads/:id", (req, res) => {
-  const ok = deleteLead(Number(req.params.id));
+admin.delete("/leads/:id", async (req, res) => {
+  const ok = await deleteLead(Number(req.params.id));
   res.status(ok ? 200 : 404).json({ ok });
 });
 
@@ -150,9 +161,17 @@ app.use((err, _req, res, _next) => {
 
 app.use((_req, res) => res.status(404).json({ ok: false, error: "not_found" }));
 
-app.listen(PORT, () => {
-  console.log(`AdSimplify API on :${PORT}`);
-  console.log(`  email: ${emailEnabled ? "on" : "off (leads saved to the admin panel only)"}`);
-  console.log(`  admin login: ${authConfigured ? "configured" : "NOT configured (set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, SESSION_SECRET)"}`);
-  console.log(`  site origins: ${SITE_ORIGINS.join(", ")} | admin origins: ${ADMIN_ORIGINS.join(", ")}`);
-});
+connectDb()
+  .then(() =>
+    app.listen(PORT, () => {
+      console.log(`AdSimplify API on :${PORT}`);
+      console.log(`  database: MongoDB connected`);
+      console.log(`  email: ${emailEnabled ? "on" : "off (leads saved to the admin panel only)"}`);
+      console.log(`  admin login: ${authConfigured ? "configured" : "NOT configured (set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, SESSION_SECRET)"}`);
+      console.log(`  site origins: ${SITE_ORIGINS.join(", ")} | admin origins: ${ADMIN_ORIGINS.join(", ")}`);
+    }),
+  )
+  .catch((err) => {
+    console.error(`Can't connect to MongoDB: ${err.message}`);
+    process.exit(1);
+  });
